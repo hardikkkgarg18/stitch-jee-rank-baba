@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>JEE Baba | Seek Your Rank Destiny</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&amp;family=Bricolage+Grotesque:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "on-error-container": "#93000a",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed-variant": "#343d96",
+              "on-surface": "#191c1d",
+              "on-surface-variant": "#554336",
+              "inverse-surface": "#2e3132",
+              "surface-dim": "#d9dadb",
+              "secondary": "#4c56af",
+              "on-primary-fixed": "#2e1500",
+              "inverse-on-surface": "#f0f1f2",
+              "secondary-fixed": "#e0e0ff",
+              "on-secondary-fixed": "#000767",
+              "tertiary": "#705d00",
+              "secondary-container": "#959efd",
+              "on-tertiary-fixed-variant": "#544600",
+              "on-secondary-container": "#27308a",
+              "surface-tint": "#8f4e00",
+              "primary-fixed-dim": "#ffb77a",
+              "surface-container": "#edeeef",
+              "tertiary-fixed": "#ffe16d",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed-dim": "#bdc2ff",
+              "primary": "#8f4e00",
+              "outline": "#887364",
+              "surface-bright": "#f8f9fa",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#514300",
+              "surface-container-high": "#e7e8e9",
+              "on-tertiary-fixed": "#221b00",
+              "surface-variant": "#e1e3e4",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary-fixed-variant": "#6d3a00",
+              "on-primary-container": "#693800",
+              "on-background": "#191c1d",
+              "surface": "#f8f9fa",
+              "error": "#ba1a1a",
+              "on-error": "#ffffff",
+              "inverse-primary": "#ffb77a",
+              "tertiary-container": "#d0af00",
+              "primary-fixed": "#ffdcc2",
+              "tertiary-fixed-dim": "#e9c400",
+              "primary-container": "#ff9933",
+              "background": "#f8f9fa",
+              "outline-variant": "#dbc2b0",
+              "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "2xl": "1rem",
+              "3xl": "1.5rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "gutter": "24px",
+              "base": "8px",
+              "container-max": "1280px",
+              "margin-mobile": "16px",
+              "margin-desktop": "64px"
+            },
+            "fontFamily": {
+              "label-sm": ["Space Grotesk"],
+              "headline-md": ["Bricolage Grotesque"],
+              "title-lg": ["Plus Jakarta Sans"],
+              "display-lg-mobile": ["Bricolage Grotesque"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "display-lg": ["Bricolage Grotesque"],
+              "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+              "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+              "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+              "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+              "display-lg-mobile": ["36px", {"lineHeight": "42px", "fontWeight": "800"}],
+              "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+              "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+              "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .lotus-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c-2 8-10 12-10 12s8 2 10 10c2-8 10-12 10-12s-8-2-10-10z' fill='%238f4e00' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        .saffron-glow {
+            box-shadow: 0 0 25px rgba(255, 153, 51, 0.4);
+        }
+
+        .gold-border {
+            border: 1px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(to right, #ff9933, #ffdcc2) border-box;
+        }
+
+        .cosmic-gradient {
+            background: radial-gradient(circle at top right, rgba(255, 153, 51, 0.08), transparent),
+                        radial-gradient(circle at bottom left, rgba(76, 86, 175, 0.05), transparent);
+        }
+
+        .floating-baba {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .click-compress:active {
+            transform: scale(0.96) translateY(2px);
+        }
+
+        .cosmic-glow {
+            box-shadow: 0 0 40px -10px rgba(143, 78, 0, 0.4);
+        }
+
+        .aura-elevation {
+            box-shadow: 0 10px 30px -5px rgba(255, 153, 51, 0.3);
+        }
+
+        .star-field {
+            background-image: radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                              radial-gradient(1.5px 1.5px at 40px 70px, #ffb77a, rgba(0,0,0,0)),
+                              radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+        }
+
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .animate-spin-slow {
+            animation: spin-slow 12s linear infinite;
+        }
+
+        /* Smooth page fade transition */
+        .view-section {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .view-section.hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        /* Range slider styling */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #8f4e00;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 153, 51, 0.5);
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="lotus-pattern min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface border-b border-outline-variant/30 shadow-[0_4px_20px_-5px_rgba(143,78,0,0.15)]">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+            <span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">JEE Baba</span>
+        </div>
+        <div class="hidden md:flex gap-8 items-center">
+            <button onclick="navigateTo('home')" class="nav-link font-label-sm text-label-sm text-primary font-bold transition-colors hover:text-primary-container">Home</button>
+            <button onclick="navigateTo('form')" class="nav-link font-label-sm text-label-sm text-on-surface-variant transition-colors hover:text-primary">Predictor</button>
+            <button onclick="alert('Baba\'s database contains the Akashic records of all JEE papers from 2013 to 2026.')" class="nav-link font-label-sm text-label-sm text-on-surface-variant transition-colors hover:text-primary">Insights</button>
+        </div>
+        <button class="material-symbols-outlined text-primary p-2 rounded-full hover:bg-primary-container/20 transition-colors" onclick="alert('Wallet Balance: 108 Karma Points')">account_balance_wallet</button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow pt-24 pb-28">
+
+        <!-- VIEW 1: HOME/LANDING PAGE -->
+        <section id="home-view" class="view-section container mx-auto px-margin-mobile md:px-margin-desktop flex flex-col items-center text-center cosmic-gradient">
+            <div class="relative mb-8">
+                <div class="absolute inset-0 bg-primary-container blur-[80px] opacity-20 rounded-full"></div>
+                <img alt="JEE Baba Logo" class="w-48 h-48 md:w-64 md:h-64 floating-baba relative z-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAwtCmBCwD8lPDjBkn6_566QJZgfiHbO6vaz-6OfOdyNFhxlzvv5VOq7jOU8iqTnCCVeJp1Msqsgp-FR2jOiAwHAT6Cu-4u4hWZSfqguhWjdcUrR_sZjg-axPfVkYjlD_YIwVv-aRMB00lTGDzPLXG1CVoOhPpOT6KYKwdPaODLvJZ2RuWIa5MlmJgqOqhtwpkg73cEg7YLRdzOIuEpWDsqWJyXhRACPcRrVECffxD6tYHdVgB8oO9o4GkjJOZyJ4FcgB0L2h8LA4"/>
+            </div>
+            <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4 leading-tight">
+                Seek Your <span class="text-primary">Rank Destiny</span>
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+                Where ancient algorithmic wisdom meets modern JEE precision. Unlock the secrets of your competitive future with the Baba's enlightened predictions.
+            </p>
+            
+            <button onclick="navigateTo('form')" class="click-compress group relative bg-primary text-on-primary px-10 py-5 rounded-xl font-title-lg text-title-lg saffron-glow transition-all duration-300 hover:shadow-[0_0_40px_rgba(255,153,51,0.6)]">
+                <span class="flex items-center gap-3">
+                    Predict My Rank
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">clear_all</span>
+                </span>
+                <div class="absolute -bottom-1 left-0 right-0 h-1 bg-[#693800] rounded-b-xl opacity-30"></div>
+            </button>
+
+            <!-- The Bento Logic Section -->
+            <div class="container mx-auto mt-28 text-left max-w-5xl">
+                <div class="mb-16 text-center">
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-2">How the Baba Predicts</h2>
+                    <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Data Point 1 -->
+                    <div class="md:col-span-8 bg-surface-container-lowest gold-border p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-6">
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                            </div>
+                            <h3 class="font-title-lg text-title-lg text-on-surface mb-3">Multidimensional Data Synthesis</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">
+                                We don't just look at marks. Our engine processes historical shift difficulty, previous year percentile trends, and real-time candidate density to map your position in the academic cosmos.
+                            </p>
+                        </div>
+                        <span class="material-symbols-outlined absolute -bottom-4 -right-4 text-primary/5 text-[120px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
+                    </div>
+                    <!-- Cosmic Insight 1 -->
+                    <div class="md:col-span-4 bg-primary text-on-primary p-8 rounded-2xl flex flex-col justify-between shadow-lg relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 pointer-events-none">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white blur-3xl"></div>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-primary-fixed text-4xl mb-4">psychology</span>
+                            <h3 class="font-title-lg text-title-lg mb-2">Spiritual Precision</h3>
+                            <p class="font-label-sm text-label-sm opacity-90">
+                                Harnessing the calm of focus and the depth of data.
+                            </p>
+                        </div>
+                        <div class="mt-8 relative z-10">
+                            <div class="text-4xl font-bold">99.8%</div>
+                            <div class="text-xs uppercase tracking-widest opacity-70">Alignment Accuracy</div>
+                        </div>
+                    </div>
+                    <!-- Cosmic Insight 2 -->
+                    <div class="md:col-span-4 bg-secondary text-on-secondary p-8 rounded-2xl shadow-lg relative">
+                        <span class="material-symbols-outlined text-3xl mb-4">verified</span>
+                        <h3 class="font-title-lg text-title-lg mb-2">Verified Paths</h3>
+                        <p class="font-body-md text-body-md opacity-80">
+                            Thousands of seekers have found their true destination using our pathfinding algorithms.
+                        </p>
+                    </div>
+                    <!-- Data Point 2 -->
+                    <div class="md:col-span-8 bg-surface-container-high p-8 rounded-2xl flex flex-col md:flex-row gap-8 items-center">
+                        <div class="flex-1">
+                            <h3 class="font-title-lg text-title-lg text-on-surface mb-3">The Akashic Records of Exams</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">
+                                Access a vast database of every JEE attempt since the inception of NTA. Our historical insights provide a baseline for your future success.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 w-full md:w-48">
+                            <div class="aspect-square bg-surface rounded-lg flex flex-col items-center justify-center border border-outline-variant">
+                                <span class="text-primary font-bold text-lg">12M+</span>
+                                <span class="text-[10px] text-on-surface-variant">Data Points</span>
+                            </div>
+                            <div class="aspect-square bg-surface rounded-lg flex flex-col items-center justify-center border border-outline-variant">
+                                <span class="text-primary font-bold text-lg">500+</span>
+                                <span class="text-[10px] text-on-surface-variant">Institutes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: PERFORMANCE INPUT SCREEN -->
+        <section id="form-view" class="view-section container mx-auto px-margin-mobile max-w-xl hidden">
+            <!-- Progress Section -->
+            <div class="flex flex-col items-center text-center mb-8">
+                <!-- Circular Progress Ring (SVG) -->
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                    <svg class="w-full h-full transform -rotate-90">
+                        <circle cx="56" cy="56" r="46" stroke="#edeeef" stroke-width="8" fill="transparent"></circle>
+                        <circle cx="56" cy="56" r="46" stroke="#ff9933" stroke-width="8" fill="transparent" stroke-dasharray="289" stroke-dashoffset="101" class="transition-all duration-500"></circle>
+                    </svg>
+                    <div class="absolute text-center">
+                        <span class="text-2xl font-bold font-headline-md text-primary">65%</span>
+                    </div>
+                </div>
+                <h2 class="font-title-lg text-title-lg text-primary mt-4 mb-1">Path to Enlightenment</h2>
+                <span class="font-label-sm text-label-sm tracking-widest text-outline uppercase">Assessment Phase</span>
+            </div>
+
+            <!-- Confess Thy Performance Form Card -->
+            <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-8 shadow-md relative overflow-hidden">
+                <!-- Subtle Watermark -->
+                <div class="absolute bottom-2 right-2 opacity-5 pointer-events-none">
+                    <span class="material-symbols-outlined text-[100px] text-primary">auto_awesome</span>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="font-headline-md text-headline-md text-primary mb-2">Confess Thy Performance</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Your current situation dictates the spiritual roadmap we build for you. Be honest with the Baba.
+                    </p>
+                </div>
+
+                <!-- Form -->
+                <form id="assessment-form" onsubmit="event.preventDefault(); submitPerformance();" class="space-y-6">
+                    <!-- Field 1: JEE Mock Test Scores -->
+                    <div class="flex flex-col">
+                        <label for="mock-score" class="font-label-sm text-label-sm text-[#B37D4E] font-bold mb-1 uppercase tracking-wider">JEE Mock Test Score (Latest /300)</label>
+                        <input type="number" id="mock-score" required min="0" max="300" placeholder="Enter score (e.g., 185)" 
+                               class="border-b-2 border-outline-variant/50 focus:border-primary focus:outline-none transition-colors w-full text-lg py-2 bg-transparent text-on-surface placeholder:text-on-surface-variant/40" />
+                        <span id="score-error" class="text-error text-xs mt-1 hidden">Please enter a score between 0 and 300</span>
+                    </div>
+
+                    <!-- Field 2: Daily Focused Study Hours -->
+                    <div class="flex flex-col">
+                        <label for="study-hours" class="font-label-sm text-label-sm text-[#B37D4E] font-bold mb-1 uppercase tracking-wider">Daily Focused Study Hours</label>
+                        <input type="number" id="study-hours" required min="0" max="24" placeholder="Enter daily study hours (e.g., 8)" 
+                               class="border-b-2 border-outline-variant/50 focus:border-primary focus:outline-none transition-colors w-full text-lg py-2 bg-transparent text-on-surface placeholder:text-on-surface-variant/40" />
+                        <span id="hours-error" class="text-error text-xs mt-1 hidden">Daily study hours must be between 0 and 24</span>
+                    </div>
+
+                    <!-- Field 3: Toughest Subject -->
+                    <div class="flex flex-col">
+                        <label for="toughest-subject" class="font-label-sm text-label-sm text-[#B37D4E] font-bold mb-1 uppercase tracking-wider">The Darkest Valley (Toughest Subject)</label>
+                        <div class="relative">
+                            <select id="toughest-subject" required 
+                                    class="appearance-none border-b-2 border-outline-variant/50 focus:border-primary focus:outline-none transition-colors w-full text-lg py-2 bg-transparent text-on-surface pr-8">
+                                <option value="" disabled selected class="text-on-surface-variant/40">Select subject...</option>
+                                <option value="Physics">Physics (Mechanics, Electrodynamics...)</option>
+                                <option value="Chemistry">Chemistry (Organic, Physical, Inorganic...)</option>
+                                <option value="Mathematics">Mathematics (Calculus, Algebra, Coordinate...)</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-primary">
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Field 4: Level of Inner Certainty -->
+                    <div class="flex flex-col">
+                        <div class="flex justify-between items-end mb-2">
+                            <label for="certainty-level" class="font-label-sm text-label-sm text-[#B37D4E] font-bold uppercase tracking-wider">Level of Inner Certainty</label>
+                            <span id="certainty-val" class="font-title-lg text-title-lg text-primary font-bold">Calm</span>
+                        </div>
+                        <input type="range" id="certainty-level" min="1" max="5" value="4" 
+                               class="w-full h-1 bg-surface-container rounded-lg appearance-none cursor-pointer outline-none focus:outline-none transition-all" />
+                        <div class="flex justify-between font-label-sm text-label-sm text-outline mt-2 uppercase tracking-wide">
+                            <span>Doubt</span>
+                            <span>Nirvana</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button type="submit" class="w-full mt-8 bg-primary hover:bg-[#6d3a00] text-on-primary font-title-lg text-title-lg py-4 px-8 rounded-xl shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-3 border-b-4 border-[#544600]">
+                        Seek Guidance
+                        <span class="material-symbols-outlined">wand_magic</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW 3: MEDITATION LOADING SCREEN -->
+        <section id="loading-view" class="view-section container mx-auto px-margin-mobile flex flex-col items-center text-center hidden pt-12">
+            <!-- Animated Spinner -->
+            <div class="relative w-44 h-44 flex items-center justify-center mb-8">
+                <!-- Pulsing outer circle -->
+                <div class="absolute inset-0 bg-primary-container/20 rounded-full animate-ping opacity-70"></div>
+                <!-- Golden rotating outer border -->
+                <div class="absolute inset-2 border-4 border-dashed border-[#ffdcc2] rounded-full animate-spin-slow"></div>
+                <!-- Inner rotating custom shape (Lotus/Mandala icon) -->
+                <div class="relative z-10 w-24 h-24 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg">
+                    <span class="material-symbols-outlined text-[54px] animate-pulse" style="font-variation-settings: 'FILL' 1;">self_improvement</span>
+                </div>
+            </div>
+            
+            <h2 class="font-headline-md text-headline-md text-primary mb-3">Baba is Meditating</h2>
+            <div class="h-8 max-w-md">
+                <p id="meditation-message" class="font-body-lg text-body-lg text-on-surface-variant italic animate-pulse">
+                    Consulting the Akashic records of examinations...
+                </p>
+            </div>
+
+            <!-- Lotus motif placeholder -->
+            <div class="fixed bottom-24 pointer-events-none opacity-5 animate-spin-slow">
+                <span class="material-symbols-outlined text-primary text-[280px]">architecture</span>
+            </div>
+        </section>
+
+        <!-- VIEW 4: THE FINAL REVELATION (PREDICTION RESULTS) -->
+        <section id="prediction-view" class="view-section container mx-auto px-margin-mobile md:px-margin-desktop max-w-container-max hidden">
+            <div class="flex flex-col items-center text-center space-y-8 mb-16">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-primary-container/10 blur-3xl rounded-full"></div>
+                    <h2 class="relative font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">
+                        The Baba Has Spoken
+                    </h2>
+                </div>
+
+                <!-- Predicted Rank Card (Cosmic Bento) -->
+                <div class="w-full max-w-2xl group cursor-default">
+                    <div id="rank-card" class="relative overflow-hidden bg-on-surface rounded-3xl p-1 cosmic-glow aura-elevation transition-transform duration-500 hover:scale-[1.01]">
+                        <!-- Cosmic Background Overlay -->
+                        <div class="absolute inset-0 star-field opacity-30"></div>
+                        <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-container blur-[80px] opacity-20"></div>
+                        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary blur-[80px] opacity-20"></div>
+                        
+                        <div class="relative bg-on-surface/90 rounded-[calc(1.5rem-4px)] p-8 md:p-16 flex flex-col items-center border border-white/10">
+                            <span class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-[0.2em] mb-4">Estimated JEE Main Rank</span>
+                            <div class="animate-bounce">
+                                <span id="pred-rank" class="font-display-lg text-display-lg md:text-[80px] text-primary-container drop-shadow-[0_0_15px_rgba(255,153,51,0.5)] font-extrabold">
+                                    AIR 5,432
+                                </span>
+                            </div>
+                            <div class="mt-8 flex items-center gap-3 px-4 py-2 bg-white/5 rounded-full border border-white/10">
+                                <span class="material-symbols-outlined text-primary-fixed-dim text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                <span id="pred-percentile" class="font-label-sm text-label-sm text-surface-variant">98.4th Percentile Confidence</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Counsel Section -->
+                <div class="w-full max-w-xl space-y-6">
+                    <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-8 relative overflow-hidden shadow-sm">
+                        <!-- Lotus Watermark -->
+                        <div class="absolute bottom-2 right-2 opacity-10">
+                            <span class="material-symbols-outlined text-[64px]" style="font-variation-settings: 'FILL' 1;">energy_savings_leaf</span>
+                        </div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">self_improvement</span>
+                            </div>
+                            <h3 class="font-title-lg text-title-lg text-on-surface">Baba's Counsel</h3>
+                        </div>
+                        <p id="baba-counsel" class="font-body-lg text-body-lg text-on-surface-variant italic text-left leading-relaxed">
+                            "Your path is illuminated, seeker. However, your mastery of the microscopic remains hazy. Meditate more on Organic Chemistry—specifically Carbonyl Compounds—to ascend to the next tier of excellence. The stars favor your Physics, but ignore the subtle reactions at your own peril."
+                        </p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        <button onclick="shareDestiny();" class="flex items-center justify-center gap-2 bg-primary text-on-primary font-title-lg text-title-lg py-4 px-8 rounded-xl aura-elevation transition-all hover:translate-y-[-2px] active:scale-95 border-b-4 border-[#693800] click-compress">
+                            <span class="material-symbols-outlined">share</span>
+                            Share My Destiny
+                        </button>
+                        <button onclick="navigateTo('form')" class="flex items-center justify-center gap-2 bg-transparent text-primary border-2 border-primary font-title-lg text-title-lg py-4 px-8 rounded-xl transition-all hover:bg-primary-container/10 active:scale-95 click-compress">
+                            <span class="material-symbols-outlined">restart_alt</span>
+                            Seek Another Destiny
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Info Bento -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
+                <!-- College matches -->
+                <div class="bg-white p-6 rounded-2xl border border-outline-variant/20 shadow-sm">
+                    <div class="text-secondary mb-2">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+                    </div>
+                    <h4 class="font-title-lg text-title-lg text-on-surface mb-2">Likely Destination IITs</h4>
+                    <ul id="college-list" class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+                        <li class="flex items-center gap-2">
+                            <div class="w-1.5 h-1.5 rounded-full bg-primary"></div> IIT Ropar (Computer Science)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1.5 h-1.5 rounded-full bg-primary"></div> IIT Indore (Electrical)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <div class="w-1.5 h-1.5 rounded-full bg-primary"></div> ISM Dhanbad (Mechanical)
+                        </li>
+                    </ul>
+                </div>
+                <!-- Subject Enlightenment details -->
+                <div class="bg-white p-6 rounded-2xl border border-outline-variant/20 shadow-sm md:col-span-2 relative overflow-hidden">
+                    <div class="text-primary mb-2">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+                    </div>
+                    <h4 class="font-title-lg text-title-lg text-on-surface mb-2">Subject Enlightenment</h4>
+                    <div class="flex flex-wrap gap-2 mb-4" id="subject-enlightenment">
+                        <span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Math: Master</span>
+                        <span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Physics: Sage</span>
+                        <span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Chem: Novice</span>
+                    </div>
+                    <p id="enlightenment-desc" class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Your analytical speed and karma are 15% higher than the average seeker in your predicted rank bracket. Continue your focus.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile Only) -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface border-t border-outline-variant/20 shadow-[0_-8px_30px_-10px_rgba(143,78,0,0.2)] rounded-t-xl">
+        <button id="tab-home" onclick="navigateTo('home')" class="flex flex-col items-center justify-center p-2 rounded-full px-6 py-1.5 transition-all duration-300 bg-primary-container text-on-primary-container font-label-sm text-label-sm">
+            <span class="material-symbols-outlined">home</span>
+            <span>Home</span>
+        </button>
+        <button id="tab-predictor" onclick="navigateTo('form')" class="flex flex-col items-center justify-center p-2 rounded-full px-6 py-1.5 transition-all duration-300 text-on-surface-variant font-label-sm text-label-sm">
+            <span class="material-symbols-outlined">clear_all</span>
+            <span>Predictor</span>
+        </button>
+        <button id="tab-wallet" onclick="alert('Wallet Balance: 108 Karma Points')" class="flex flex-col items-center justify-center p-2 rounded-full px-6 py-1.5 transition-all duration-300 text-on-surface-variant font-label-sm text-label-sm">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span>Wallet</span>
+        </button>
+    </nav>
+
+    <!-- Footer for Desktop -->
+    <footer class="hidden md:flex justify-between items-center px-gutter py-6 bg-surface-container border-t border-outline-variant/30 text-xs text-on-surface-variant">
+        <span>© 2026 JEE Baba. All predictions are divine algorithmic estimations.</span>
+        <span>Aesthetic Design: Mystic Scholar System</span>
+    </footer>
+
+    <!-- Script logic -->
+    <script>
+        // Simple Single-Page Navigation
+        function navigateTo(viewId) {
+            const views = ['home', 'form', 'loading', 'prediction'];
+            
+            // Hide all views
+            views.forEach(v => {
+                const el = document.getElementById(v + '-view');
+                if (el) el.classList.add('hidden');
+            });
+            
+            // Show requested view
+            const targetEl = document.getElementById(viewId + '-view');
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+                // Trigger reflow for transition
+                void targetEl.offsetWidth;
+            }
+
+            // Sync Mobile Tab Highlights
+            const tabHome = document.getElementById('tab-home');
+            const tabPredictor = document.getElementById('tab-predictor');
+            
+            if (tabHome && tabPredictor) {
+                if (viewId === 'home') {
+                    tabHome.className = "flex flex-col items-center justify-center p-2 rounded-full px-6 py-1.5 transition-all duration-300 bg-primary-container text-on-primary-container font-label-sm text-label-sm";
+                    tabPredictor.className = "flex flex-col items-center justify-center p-2 rounded-full px-6 py-1.5 transition-all duration-300 text-on-surface-variant font-label-sm text-label-sm";
+                } else if (viewId === 'form' || viewId === 'prediction' || viewId === 'loading') {
+                    tabHome.className = "flex flex-col items-center justify-center p-2 rounded-full px-6 py-1.5 transition-all duration-300 text-on-surface-variant font-label-sm text-label-sm";
+                    tabPredictor.className = "flex flex-col items-center justify-center p-2 rounded-full px-6 py-1.5 transition-all duration-300 bg-primary-container text-on-primary-container font-label-sm text-label-sm";
+                }
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Certainty Slider Text Updater
+        const certaintySlider = document.getElementById('certainty-level');
+        const certaintyVal = document.getElementById('certainty-val');
+        const states = {
+            1: "Doubt",
+            2: "Anxious",
+            3: "Neutral",
+            4: "Calm",
+            5: "Nirvana"
+        };
+        
+        if (certaintySlider && certaintyVal) {
+            certaintySlider.addEventListener('input', (e) => {
+                certaintyVal.textContent = states[e.target.value] || "Calm";
+            });
+        }
+
+        // Form Submit to Meditation Animation
+        function submitPerformance() {
+            const scoreInput = document.getElementById('mock-score');
+            const hoursInput = document.getElementById('study-hours');
+            const subjectSelect = document.getElementById('toughest-subject');
+            const certaintySlider = document.getElementById('certainty-level');
+
+            const score = parseInt(scoreInput.value);
+            const hours = parseInt(hoursInput.value);
+            const subject = subjectSelect.value;
+            const certainty = states[certaintySlider.value];
+
+            // Local validations
+            let hasError = false;
+            if (isNaN(score) || score < 0 || score > 300) {
+                document.getElementById('score-error').classList.remove('hidden');
+                hasError = true;
+            } else {
+                document.getElementById('score-error').classList.add('hidden');
+            }
+
+            if (isNaN(hours) || hours < 0 || hours > 24) {
+                document.getElementById('hours-error').classList.remove('hidden');
+                hasError = true;
+            } else {
+                document.getElementById('hours-error').classList.add('hidden');
+            }
+
+            if (hasError) return;
+
+            // Go to loading view
+            navigateTo('loading');
+
+            // Cycle loading messages
+            const messages = [
+                "De-coding mock score aura...",
+                "Consulting the Akashic records of all JEE papers...",
+                "Analyzing academic karma and entropy of study hours...",
+                "Aligning stars with previous year percentile boundaries...",
+                "Synthesizing spiritual counsel and seat destiny..."
+            ];
+            let msgIndex = 0;
+            const msgEl = document.getElementById('meditation-message');
+            
+            const messageInterval = setInterval(() => {
+                msgIndex = (msgIndex + 1) % messages.length;
+                if (msgEl) msgEl.textContent = messages[msgIndex];
+            }, 800);
+
+            // Wait 3.2 seconds then show prediction
+            setTimeout(() => {
+                clearInterval(messageInterval);
+                generatePrediction(score, hours, subject, certainty);
+                navigateTo('prediction');
+            }, 3500);
+        }
+
+        // Algorithm to Generate Prediction dynamically based on mock data
+        function generatePrediction(score, hours, toughestSubject, certainty) {
+            // Percentile logic based on JEE score curves
+            let percentileVal;
+            if (score >= 290) {
+                percentileVal = (99.95 + (score - 290) * 0.0049).toFixed(3);
+            } else if (score >= 250) {
+                percentileVal = (99.6 + (score - 250) * 0.0087).toFixed(2);
+            } else if (score >= 200) {
+                percentileVal = (98.6 + (score - 200) * 0.02).toFixed(2);
+            } else if (score >= 150) {
+                percentileVal = (95.0 + (score - 150) * 0.072).toFixed(2);
+            } else if (score >= 100) {
+                percentileVal = (87.5 + (score - 100) * 0.15).toFixed(2);
+            } else if (score >= 60) {
+                percentileVal = (70.0 + (score - 60) * 0.437).toFixed(2);
+            } else {
+                percentileVal = Math.max(12.0, (12 + (score / 60) * 58)).toFixed(2);
+            }
+
+            // Estimate Rank out of ~1.4M test takers
+            const totalSeekers = 1400000;
+            let rankVal = Math.round((100 - parseFloat(percentileVal)) / 100 * totalSeekers);
+            if (rankVal < 1) rankVal = 1;
+            
+            // Render outputs
+            document.getElementById('pred-rank').textContent = "AIR " + rankVal.toLocaleString();
+            document.getElementById('pred-percentile').textContent = percentileVal + "th Percentile Confidence";
+
+            // Generate Baba's Counsel dynamically
+            const counselEl = document.getElementById('baba-counsel');
+            let counselMsg = "";
+            if (score >= 250) {
+                counselMsg = `Your path is illuminated with rare brilliance, seeker. However, complacency is the silent thief of Nirvana. Even a master must review ${toughestSubject} to prevent minor slips in the heat of battle. Keep studying ${hours} hours daily, stay ${certainty}, and the highest peak (IIT Bombay Computer Science) shall be yours.`;
+            } else if (score >= 150) {
+                counselMsg = `A steady mind, seeker. You have established a strong foundation in the secular sciences. Yet, ${toughestSubject} remains a shadow in your path. Focus your daily dedication of ${hours} hours on resolving doubts in this valley. Maintain your ${certainty} state, and you will transcend to the next tier of ranks.`;
+            } else {
+                counselMsg = `Do not despair, young seeker. The path to wisdom is long and filled with trials. Your current effort of ${hours} hours is a spark, but it must become a flame. Let ${toughestSubject} be your primary meditation. Maintain a ${certainty} posture, stay persistent, and the gates of the top NITs shall open to you.`;
+            }
+            counselEl.textContent = `"${counselMsg}"`;
+
+            // Subject Enlightenment mapping
+            const subjEl = document.getElementById('subject-enlightenment');
+            const descEl = document.getElementById('enlightenment-desc');
+            
+            let mathTier = score >= 220 ? "Sage" : (score >= 140 ? "Master" : "Acolyte");
+            let physTier = score >= 200 ? "Sage" : (score >= 120 ? "Master" : "Acolyte");
+            let chemTier = score >= 180 ? "Sage" : (score >= 100 ? "Master" : "Acolyte");
+
+            // Toughest subject gets demoted a level to simulate difficulty
+            if (toughestSubject === "Mathematics") mathTier = "Novice";
+            if (toughestSubject === "Physics") physTier = "Novice";
+            if (toughestSubject === "Chemistry") chemTier = "Novice";
+
+            subjEl.innerHTML = `
+                <span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Math: ${mathTier}</span>
+                <span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Physics: ${physTier}</span>
+                <span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Chem: ${chemTier}</span>
+            `;
+
+            // Dynamic descriptive summary
+            let speedBonus = score >= 240 ? "25%" : (score >= 150 ? "15%" : "8%");
+            descEl.textContent = `Your analytical speed and academic karma are estimated to be ${speedBonus} higher than the average seeker in your predicted rank bracket. Your level of certainty (${certainty}) will be a vital armor in the actual exam hall.`;
+
+            // College list generator based on estimated rank
+            const listEl = document.getElementById('college-list');
+            let colleges = [];
+            
+            if (rankVal < 500) {
+                colleges = [
+                    "IIT Bombay (Computer Science)",
+                    "IIT Delhi (Computer Science)",
+                    "IIT Madras (Electrical Engineering)"
+                ];
+            } else if (rankVal < 1500) {
+                colleges = [
+                    "IIT Delhi (Mathematics & Computing)",
+                    "IIT Kanpur (Computer Science)",
+                    "IIT Roorkee (Data Science & AI)"
+                ];
+            } else if (rankVal < 4000) {
+                colleges = [
+                    "IIT Kharagpur (Electronics & ECE)",
+                    "IIT Madras (Mechanical Engineering)",
+                    "IIT Ropar (Computer Science)"
+                ];
+            } else if (rankVal < 10000) {
+                colleges = [
+                    "IIT Indore (Electrical Engineering)",
+                    "IIT BHU Varanasi (Chemical Engineering)",
+                    "ISM Dhanbad (Mechanical Engineering)"
+                ];
+            } else if (rankVal < 30000) {
+                colleges = [
+                    "NIT Trichy (Computer Science)",
+                    "NIT Surathkal (Information Technology)",
+                    "VNIT Nagpur (Electronics & ECE)"
+                ];
+            } else {
+                colleges = [
+                    "DTU Delhi (Software Engineering)",
+                    "PEC Chandigarh (Mechanical Engineering)",
+                    "Thapar University Patiala (Computer Science)"
+                ];
+            }
+
+            listEl.innerHTML = colleges.map(col => `
+                <li class="flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div> ${col}
+                </li>
+            `).join('');
+        }
+
+        // Share Destiny functionality
+        function shareDestiny() {
+            const rankText = document.getElementById('pred-rank').textContent;
+            const percentileText = document.getElementById('pred-percentile').textContent;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Rank Destiny has been Revealed!',
+                    text: `JEE Baba predicted my rank: ${rankText} with ${percentileText}. Seek your destiny now!`,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                // Fallback copy to clipboard
+                const textToCopy = `JEE Baba has spoken! My predicted rank: ${rankText} (${percentileText}). Seek your rank destiny at: ${window.location.href}`;
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => alert('Your rank destiny is copied to your clipboard! Share it with the world.'))
+                    .catch(() => alert('Failed to copy destiny to clipboard.'));
+            }
+        }
+
+        // Micro-interactions for the predicted rank card (perspective skew on hover)
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.getElementById('rank-card');
+            if (card) {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 25;
+                    const rotateY = (centerX - x) / 25;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
